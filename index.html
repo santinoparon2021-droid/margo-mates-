@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margo Mates · Mates, termos y yerbas en Córdoba</title>
+<meta name="description" content="Mates, termos, bombillas y yerbas en el centro de Córdoba. Pedidos por WhatsApp y envíos a todo el país.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="barra"><div class="contenedor">
+  <a class="marca" href="index.html"><img data-logo alt="Logo de Margo Mates"><span>Margo Mates</span></a>
+  <label class="buscar"><span hidden>Buscar productos</span><input id="buscar" type="search" placeholder="Buscar mates, termos, yerbas…"></label>
+  <button class="btn-carrito" id="abrir-carrito" type="button">Carrito <b id="contador"></b></button>
+</div></header>
+<section class="hero">
+  <div class="contenedor">
+    <h1>Mates de verdad, en el centro de Córdoba</h1>
+    <p>Calabaza forrada en cuero, algarrobo, alpaca cincelada y más de 100 yerbas. Elegís, nos mandás el pedido por WhatsApp y lo retirás o te lo enviamos.</p>
+    <div class="acciones"><a class="btn btn-primario" href="#catalogo">Ver catálogo</a><a class="btn btn-secundario" href="#visitanos">Cómo llegar</a></div>
+  </div>
+  <div class="vitrina" id="vitrina" aria-label="Algunos de nuestros mates"></div>
+</section>
+
+<section class="promos contenedor" aria-label="Promociones">
+  <div class="carrusel-promos" id="carrusel">
+    <article class="promo"><div><h3>Combos de Navidad</h3><p>Camionero de calabaza + bombilla pico de loro + caja navideña personalizada, a $55.000.</p><button class="btn btn-primario" type="button" data-ver="CxivBr1sjMAWd5oA5cZv">Ver combo</button></div><img data-foto="CxivBr1sjMAWd5oA5cZv" alt="Combo navideño de mate"></article>
+    <article class="promo"><div><h3>Grabalo con tu nombre</h3><p>Grabado láser en termos, virolas y vasos térmicos desde $7.000.</p><button class="btn btn-primario" type="button" data-ver="gIE58tVhOogASicV16r2">Quiero grabar</button></div><img data-foto="gIE58tVhOogASicV16r2" alt="Termo con grabado láser"></article>
+    <article class="promo"><div><h3>Yerberas de ecocuero: 2 por $10.000</h3><p>Para 500 g, en dos tonos de marrón.</p><button class="btn btn-primario" type="button" data-ver="cSJErhviH9Uz4uWCqbDZ">Ver yerberas</button></div><img data-foto="cSJErhviH9Uz4uWCqbDZ" alt="Yerbera de ecocuero"></article>
+    <article class="promo"><div><h3>Termolar original, 20 h caliente</h3><p>1 litro, acero inoxidable y pico cebador, en seis colores.</p><button class="btn btn-primario" type="button" data-ver="s0jIXocfyXaaK4OyL7qP">Ver termos</button></div><img data-foto="s0jIXocfyXaaK4OyL7qP" alt="Termo Termolar negro"></article>
+  </div>
+  <div class="puntos" id="puntos"></div>
+</section>
+<section class="catalogo contenedor" id="catalogo">
+  <h2>Catálogo</h2>
+  <nav class="chips" id="chips" aria-label="Categorías"></nav>
+  <div id="productos"></div>
+</section>
+<section class="seccion oscura" id="nosotros">
+  <div class="contenedor nosotros">
+    <div>
+      <h2>Quiénes somos</h2>
+      <p>Margo Mates es un emprendimiento cordobés de mates, termos y accesorios. Hace más de 3 años que armamos equipos de mate para todo el país, con referencias comprobables.</p>
+      <p>Trabajamos con calabaza forrada en cuero, algarrobo y alpaca cincelada, y grabamos con láser lo que quieras para que tu mate sea único.</p>
+      <ul><li>Envíos a todo el país</li><li>Grabado láser personalizado</li><li>Atención por WhatsApp de lunes a viernes</li></ul>
+    </div>
+    <div class="foto-local" id="foto-local">Foto del local (acá va la de Margo)</div>
+  </div>
+</section>
+
+<section class="seccion contenedor" id="resenas">
+  <h2>Lo que dicen nuestros clientes</h2>
+  <div class="resenas">
+    <figure class="resena"><div class="estrellas" aria-label="5 de 5">★★★★★</div><p>Reseña de ejemplo: el camionero llegó impecable y el grabado quedó hermoso.</p><cite>Cliente de ejemplo</cite></figure>
+    <figure class="resena"><div class="estrellas" aria-label="5 de 5">★★★★★</div><p>Reseña de ejemplo: me asesoraron por WhatsApp para elegir la yerba y el termo.</p><cite>Cliente de ejemplo</cite></figure>
+    <figure class="resena"><div class="estrellas" aria-label="5 de 5">★★★★★</div><p>Reseña de ejemplo: retiré en el local el mismo día, súper rápido.</p><cite>Cliente de ejemplo</cite></figure>
+  </div>
+  <p class="nota-ejemplo">Estas reseñas son de muestra. En la versión final se muestran las reseñas reales de Google de Margo Mates.</p>
+</section>
+
+<section class="seccion contenedor" id="visitanos">
+  <h2>Visitanos</h2>
+  <div class="visita">
+    <dl>
+      <div><dt>Dirección</dt><dd>Rosario de Santa Fe 231, piso 2, oficina D, Córdoba. Es el edificio de la Bolsa de Comercio, entre Alvear y Chacabuco.</dd></div>
+      <div><dt>Horario</dt><dd>Lunes a viernes de 10 a 19 h. Los pedidos por WhatsApp se toman todos los días.</dd></div>
+      <div><dt>Contacto</dt><dd><a href="https://wa.me/5493516608458">WhatsApp 351 660-8458</a><br><a href="https://www.instagram.com/margomates/">Instagram @margomates</a></dd></div>
+      <div><dt>¿Tenés un negocio?</dt><dd><a href="mayoristas.html">Comprá por mayor</a> con precios especiales.</dd></div>
+    </dl>
+    <iframe src="https://maps.google.com/maps?q=Rosario+de+Santa+Fe+231,+C%C3%B3rdoba,+Argentina&z=16&output=embed" loading="lazy" title="Mapa de Margo Mates" referrerpolicy="no-referrer-when-downgrade"></iframe>
+  </div>
+</section>
+<div class="velo" id="velo"></div>
+<aside class="panel" id="panel" aria-label="Carrito">
+  <header><h3>Tu pedido</h3><button class="cerrar" type="button" data-cerrar aria-label="Cerrar carrito">×</button></header>
+  <div class="cuerpo">
+    <div id="lista-carrito"></div>
+    <form id="form-pedido">
+      <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+      
+      <label>¿Cómo lo recibís?<select name="entrega"><option value="retiro">Retiro en el local</option><option value="envio">Envío</option></select></label>
+      <label id="campo-dir" hidden>Dirección y ciudad<input name="direccion" autocomplete="street-address"></label>
+      <label>Nota (opcional)<textarea name="nota" rows="2" placeholder="Color, grabado, horario…"></textarea></label>
+    </form>
+  </div>
+  <footer>
+    
+    <div class="total"><span>Total</span><span id="total">$0</span></div>
+    <button class="enviar" id="enviar" type="submit" form="form-pedido">Enviar pedido por WhatsApp</button>
+  </footer>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  <div class="caja"><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button><div id="modal-cont" style="display:contents"></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<a class="flotante-wa" href="https://wa.me/5493516608458" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg></a>
+<footer><div class="contenedor"><span>Margo Mates · Rosario de Santa Fe 231, piso 2, oficina D, Córdoba</span><span>Pedidos por WhatsApp · <a href="https://www.instagram.com/margomates/" target="_blank" rel="noopener">@margomates</a></span></div></footer>
+<script src="catalogo.js"></script>
+<script src="tienda.js"></script>
+<script>window.MODO = "minorista";
+document.querySelectorAll("img[data-logo]").forEach(function (i) { i.src = window.CATALOGO.logo; });
+var fl = document.getElementById("foto-local"); if (fl) fl.style.backgroundImage = "url(" + window.CATALOGO.banner + ")";</script>
+<script src="app.js"></script>
+</body>
+</html>

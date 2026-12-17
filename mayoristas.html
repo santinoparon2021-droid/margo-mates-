@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margo Mates · Mayoristas</title>
+<meta name="description" content="Lista mayorista de Margo Mates.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="barra"><div class="contenedor">
+  <a class="marca" href="mayoristas.html"><img data-logo alt="Logo de Margo Mates"><span>Margo Mates</span><small>Mayoristas</small></a>
+  <label class="buscar"><span hidden>Buscar productos</span><input id="buscar" type="search" placeholder="Buscar mates, termos, yerbas…"></label>
+  <button class="btn-carrito" id="abrir-carrito" type="button">Carrito <b id="contador"></b></button>
+</div></header>
+<section class="hero">
+  <div class="contenedor" style="padding-bottom:40px">
+    <h1>Mates por mayor para tu negocio</h1>
+    <p>Todo el catálogo de Margo Mates con precio mayorista. Armá tu pedido, llegá a la compra mínima y lo enviamos por WhatsApp.</p>
+    <div class="acciones"><a class="btn btn-primario" href="#catalogo">Ver lista mayorista</a><a class="btn btn-secundario" href="index.html">Ver tienda minorista</a></div>
+  </div>
+</section>
+<div class="aviso-mayor"><div class="contenedor">
+  <strong>Compra mínima: <span id="txt-minimo"></span> <span class="etiqueta-ejemplo">ejemplo</span></strong>
+  <span>Precios mayoristas de ejemplo (25% menos que el minorista). Margo carga su lista real.</span>
+</div></div>
+<section class="catalogo contenedor" id="catalogo">
+  <h2>Lista mayorista</h2>
+  <nav class="chips" id="chips" aria-label="Categorías"></nav>
+  <div id="productos"></div>
+</section>
+<div class="velo" id="velo"></div>
+<aside class="panel" id="panel" aria-label="Carrito">
+  <header><h3>Pedido mayorista</h3><button class="cerrar" type="button" data-cerrar aria-label="Cerrar carrito">×</button></header>
+  <div class="cuerpo">
+    <div id="lista-carrito"></div>
+    <form id="form-pedido">
+      <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+      <label>Negocio<input name="negocio" required placeholder="Nombre del local o emprendimiento"></label>
+      <label>CUIT (opcional)<input name="cuit" inputmode="numeric"></label>
+      <label>¿Cómo lo recibís?<select name="entrega"><option value="retiro">Retiro en el local</option><option value="envio">Envío</option></select></label>
+      <label id="campo-dir" hidden>Dirección y ciudad<input name="direccion" autocomplete="street-address"></label>
+      <label>Nota (opcional)<textarea name="nota" rows="2" placeholder="Color, grabado, horario…"></textarea></label>
+    </form>
+  </div>
+  <footer>
+    <div class="barra-min" id="barra-min"><span></span></div><p class="falta" id="falta"></p>
+    <div class="total"><span>Total</span><span id="total">$0</span></div>
+    <button class="enviar" id="enviar" type="submit" form="form-pedido">Enviar pedido por WhatsApp</button>
+  </footer>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+  <div class="caja"><button class="cerrar" type="button" data-cerrar aria-label="Cerrar">×</button><div id="modal-cont" style="display:contents"></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<a class="flotante-wa" href="https://wa.me/5493516608458" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp"><svg width="28" height="28" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.2c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.2.2-.3.4-.1.7.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.4 2.6 1.6.3.1.5.1.7-.1l.9-1.1c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.7-.1 1.3z"/></svg></a>
+<footer><div class="contenedor"><span>Margo Mates · Rosario de Santa Fe 231, piso 2, oficina D, Córdoba</span><span>Pedidos por WhatsApp · <a href="https://www.instagram.com/margomates/" target="_blank" rel="noopener">@margomates</a></span></div></footer>
+<script src="catalogo.js"></script>
+<script src="tienda.js"></script>
+<script>window.MODO = "mayorista";
+document.querySelectorAll("img[data-logo]").forEach(function (i) { i.src = window.CATALOGO.logo; });
+var fl = document.getElementById("foto-local"); if (fl) fl.style.backgroundImage = "url(" + window.CATALOGO.banner + ")";</script>
+<script>document.getElementById("txt-minimo").textContent = Tienda.plata(Tienda.CONFIG.minimoMayorista);</script>
+<script src="app.js"></script>
+</body>
+</html>
