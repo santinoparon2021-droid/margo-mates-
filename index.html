@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-AR">
+<html lang="es-AR" class="con-intro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,20 +7,26 @@
 <meta name="description" content="Mates, termos, bombillas y yerbas en el centro de Córdoba. Pedidos por WhatsApp y envíos a todo el país.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+<div id="intro" class="intro"><canvas></canvas><div class="intro-marca"><img data-logo alt=""><span>Margo Mates</span></div><button class="saltar" type="button">Saltar</button></div>
 <header class="barra"><div class="contenedor">
+  <button class="btn-menu" id="abrir-menu" type="button" aria-label="Ver categorías" aria-expanded="false"><span></span><span></span><span></span></button>
   <a class="marca" href="index.html"><img data-logo alt="Logo de Margo Mates"><span>Margo Mates</span></a>
   <label class="buscar"><span hidden>Buscar productos</span><input id="buscar" type="search" placeholder="Buscar mates, termos, yerbas…"></label>
   <button class="btn-carrito" id="abrir-carrito" type="button">Carrito <b id="contador"></b></button>
 </div></header>
 <section class="hero">
-  <div class="contenedor">
+  <div class="frase" aria-hidden="true"><div class="frase-pista"><span>Por la mañana, por la tarde, acá, allá o donde sea · </span><span>Por la mañana, por la tarde, acá, allá o donde sea · </span></div></div>
+  <div class="contenedor hero-grid">
+   <div class="hero-texto">
     <h1>Mates de verdad, en el centro de Córdoba</h1>
     <p>Calabaza forrada en cuero, algarrobo, alpaca cincelada y más de 100 yerbas. Elegís, nos mandás el pedido por WhatsApp y lo retirás o te lo enviamos.</p>
     <div class="acciones"><a class="btn btn-primario" href="#catalogo">Ver catálogo</a><a class="btn btn-secundario" href="#visitanos">Cómo llegar</a></div>
+   </div>
+   <div class="mate-hero" id="mate-hero"></div>
   </div>
   <div class="vitrina" id="vitrina" aria-label="Algunos de nuestros mates"></div>
 </section>
@@ -74,6 +80,10 @@
   </div>
 </section>
 <div class="velo" id="velo"></div>
+<nav class="menu-lateral" id="menu" aria-label="Categorías del catálogo">
+  <header><h3>Catálogo</h3><button class="cerrar" type="button" data-cerrar aria-label="Cerrar menú">×</button></header>
+  <ul id="menu-cats"></ul>
+</nav>
 <aside class="panel" id="panel" aria-label="Carrito">
   <header><h3>Tu pedido</h3><button class="cerrar" type="button" data-cerrar aria-label="Cerrar carrito">×</button></header>
   <div class="cuerpo">
@@ -104,5 +114,8 @@
 document.querySelectorAll("img[data-logo]").forEach(function (i) { i.src = window.CATALOGO.logo; });
 var fl = document.getElementById("foto-local"); if (fl) fl.style.backgroundImage = "url(" + window.CATALOGO.banner + ")";</script>
 <script src="app.js"></script>
+<script>function sacarIntro(){var i=document.getElementById("intro");if(i){i.remove();}document.documentElement.classList.remove("con-intro");}setTimeout(sacarIntro,6500);</script>
+<script type="module" src="intro.js" onerror="sacarIntro()"></script>
+<script type="module" src="mate-hero.js"></script>
 </body>
 </html>

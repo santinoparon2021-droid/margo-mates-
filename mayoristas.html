@@ -7,11 +7,12 @@
 <meta name="description" content="Lista mayorista de Margo Mates.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Public+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
 <header class="barra"><div class="contenedor">
+  <button class="btn-menu" id="abrir-menu" type="button" aria-label="Ver categorías" aria-expanded="false"><span></span><span></span><span></span></button>
   <a class="marca" href="mayoristas.html"><img data-logo alt="Logo de Margo Mates"><span>Margo Mates</span><small>Mayoristas</small></a>
   <label class="buscar"><span hidden>Buscar productos</span><input id="buscar" type="search" placeholder="Buscar mates, termos, yerbas…"></label>
   <button class="btn-carrito" id="abrir-carrito" type="button">Carrito <b id="contador"></b></button>
@@ -33,6 +34,10 @@
   <div id="productos"></div>
 </section>
 <div class="velo" id="velo"></div>
+<nav class="menu-lateral" id="menu" aria-label="Categorías del catálogo">
+  <header><h3>Catálogo</h3><button class="cerrar" type="button" data-cerrar aria-label="Cerrar menú">×</button></header>
+  <ul id="menu-cats"></ul>
+</nav>
 <aside class="panel" id="panel" aria-label="Carrito">
   <header><h3>Pedido mayorista</h3><button class="cerrar" type="button" data-cerrar aria-label="Cerrar carrito">×</button></header>
   <div class="cuerpo">

@@ -96,6 +96,20 @@
     if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => ir(actual + 1), 5000);
   }
 
+  // ---------- menú lateral ----------
+  const menu = $('#menu');
+  $('#menu-cats').innerHTML = C.categorias.map((c, i) => {
+    const p = c.productos.find((x) => x.img) || c.productos[0];
+    return `<li style="animation-delay:${i * 35}ms"><button type="button" data-menu-cat="${c.id}">${foto(p)}<strong>${esc(c.nombre)}</strong><small>${c.productos.length}</small></button></li>`;
+  }).join('');
+  const abrirMenu = () => { menu.querySelectorAll('.tocado').forEach((b) => b.classList.remove('tocado')); menu.classList.add('abierto'); $('#velo').classList.add('abierto'); $('#abrir-menu').setAttribute('aria-expanded', 'true'); };
+  function irACategoria(id) {
+    catActiva = id;
+    document.querySelectorAll('#chips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cat === id));
+    pintarCatalogo(); cerrarTodo();
+    $('#catalogo').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  }
+
   // ---------- modal ----------
   let enModal = null;
   function abrirModal(id) {
@@ -108,7 +122,7 @@
     $('#modal .cerrar').focus();
   }
   function cerrarTodo() {
-    $('#modal').classList.remove('abierto'); $('#panel').classList.remove('abierto'); $('#velo').classList.remove('abierto'); enModal = null;
+    $('#modal').classList.remove('abierto'); $('#panel').classList.remove('abierto'); menu.classList.remove('abierto'); $('#abrir-menu').setAttribute('aria-expanded', 'false'); $('#velo').classList.remove('abierto'); enModal = null;
   }
   const abrirCarrito = () => { $('#panel').classList.add('abierto'); $('#velo').classList.add('abierto'); };
 
@@ -117,9 +131,11 @@
 
   // ---------- eventos ----------
   document.addEventListener('click', (e) => {
-    const el = e.target.closest('[data-agregar],[data-ver],[data-mas],[data-menos],[data-cat],[data-cerrar],#velo,#abrir-carrito');
+    const el = e.target.closest('[data-agregar],[data-ver],[data-mas],[data-menos],[data-cat],[data-menu-cat],[data-cerrar],#velo,#abrir-carrito,#abrir-menu');
     if (!el) return;
     if (el.dataset.agregar) { agregar(el.dataset.agregar); if (el.hasAttribute('data-cerrar-modal')) cerrarTodo(); }
+    else if (el.dataset.menuCat) { el.classList.add('tocado'); setTimeout(() => irACategoria(el.dataset.menuCat), 180); }
+    else if (el.id === 'abrir-menu') abrirMenu();
     else if (el.dataset.ver) abrirModal(el.dataset.ver);
     else if (el.dataset.mas) cambiar(el.dataset.mas, 1);
     else if (el.dataset.menos) cambiar(el.dataset.menos, -1);
