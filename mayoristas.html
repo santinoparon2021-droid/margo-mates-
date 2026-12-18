@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es-AR">
+<html lang="es-AR" class="con-intro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,6 +11,24 @@
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
+<div id="intro" class="intro" aria-hidden="true">
+<div class="intro-mate">
+<svg viewBox="0 0 400 450" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path class="t1" pathLength="1" d="M82 118 C40 175 22 255 50 332 C76 398 132 428 200 428 C268 428 324 398 350 332 C378 255 360 175 318 118"/>
+<path class="t2" pathLength="1" d="M78 112 C110 92 290 92 322 112 C290 132 110 132 78 112 Z"/>
+<path class="t3" pathLength="1" d="M150 428 L154 442 L246 442 L250 428"/>
+<path class="t4" pathLength="1" d="M100 110 C125 88 150 84 178 96 C205 78 250 80 300 108"/>
+<path class="t5" pathLength="1" d="M232 108 L296 16 Q302 8 312 12"/>
+</svg>
+<div class="intro-texto"><p class="intro-margo"><span>M</span><span>A</span><span>R</span><span>G</span><span>O</span></p><p class="intro-mates">mates</p></div>
+</div>
+<button class="saltar" type="button">Saltar</button></div>
+<script>(function(){var i=document.getElementById("intro"),h=document.documentElement,k="margo-intro-"+(/mayoristas/.test(location.pathname)?"may":"min"),s=null;
+try{s=sessionStorage.getItem(k)}catch(e){}
+function fin(){if(i.dataset.fin)return;i.dataset.fin=1;i.classList.add("saliendo");h.classList.remove("con-intro");setTimeout(function(){i.remove()},700)}
+if((s&&!/[?&]intro/.test(location.search))||matchMedia("(prefers-reduced-motion: reduce)").matches){i.remove();h.classList.remove("con-intro");return}
+try{sessionStorage.setItem(k,"1")}catch(e){}
+i.querySelector(".saltar").onclick=fin;setTimeout(fin,4300)})();</script>
 <header class="barra"><div class="contenedor">
   <a class="marca" href="mayoristas.html"><img data-logo alt="Logo de Margo Mates"><span>Margo Mates</span><small>Mayoristas</small></a>
   <label class="buscar"><span hidden>Buscar productos</span><input id="buscar" type="search" placeholder="Buscar mates, termos, yerbas…"></label>
