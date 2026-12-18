@@ -55,25 +55,52 @@
   }
 
   // ---------- catálogo ----------
-  let catActiva = 'todo', texto = '';
+  // Arranca mostrando las categorías: los productos aparecen al elegir una (o al buscar).
+  let catActiva = null, texto = '';
   const normal = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const catDe = Object.fromEntries(C.categorias.flatMap((c) => c.productos.map((p) => [p.id, c])));
+  const ICONO_CARRITO = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h7.9a2 2 0 0 0 2-1.5L21 8H6"/></svg>';
   function tarjeta(p) {
-    return `<article class="prod"><button type="button" class="ver" data-ver="${p.id}">${foto(p)}
+    const c = catDe[p.id];
+    return `<article class="prod cat-${c.id}"><button type="button" class="ver" data-ver="${p.id}"><div class="foto-prod">${foto(p)}<span class="tag">${esc(c.nombre)}</span></div>
       <div class="info"><h4>${esc(p.nombre)}</h4><div class="precio">${precioHTML(p)}</div></div></button>
-      <button type="button" class="agregar" data-agregar="${p.id}">Agregar</button></article>`;
+      <button type="button" class="agregar" data-agregar="${p.id}">${ICONO_CARRITO}Agregar</button></article>`;
+  }
+  function tarjetaCategoria(c) {
+    const p = c.productos.find((x) => x.img) || c.productos[0];
+    const n = c.productos.length;
+    return `<button type="button" class="cat-tarjeta cat-${c.id}" data-cat="${c.id}">${foto(p)}<span><strong>${esc(c.nombre)}</strong><small>${n} ${n === 1 ? 'producto' : 'productos'}</small></span></button>`;
+  }
+  function marcarChips() {
+    document.querySelectorAll('#chips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cat === catActiva));
   }
   function pintarCatalogo() {
     const q = normal(texto.trim());
+    const caja = $('#productos');
+    if (!q && !catActiva) {
+      caja.innerHTML = `<div class="elegir"><h3>Elegí qué estás buscando</h3><div class="cats-grilla">${C.categorias.map(tarjetaCategoria).join('')}</div></div>`;
+      return;
+    }
     let html = '';
     C.categorias.forEach((c) => {
-      if (catActiva !== 'todo' && c.id !== catActiva) return;
+      if (!q && c.id !== catActiva) return;
       const ps = c.productos.filter((p) => !q || normal(p.nombre + ' ' + p.desc).includes(q));
       if (ps.length) html += `<h3 class="cat-titulo">${esc(c.nombre)}</h3><div class="grilla">${ps.map(tarjeta).join('')}</div>`;
     });
-    $('#productos').innerHTML = html || `<p class="vacio">No encontramos "${esc(texto)}". Probá con otra palabra, por ejemplo "camionero" o "termolar".</p>`;
+    const volver = '<button type="button" class="volver-cats" data-cat="">‹ Ver otras categorías</button>';
+    caja.innerHTML = volver + (html || `<p class="vacio">No encontramos "${esc(texto)}". Probá con otra palabra, por ejemplo "camionero" o "termolar".</p>`);
   }
-  $('#chips').innerHTML = [{ id: 'todo', nombre: 'Todo' }, ...C.categorias].map((c) =>
-    `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === 'todo'}">${esc(c.nombre)}</button>`).join('');
+  $('#chips').innerHTML = C.categorias.map((c) => `<button type="button" data-cat="${c.id}" aria-pressed="false">${esc(c.nombre)}</button>`).join('');
+
+  // ---------- los más elegidos (flyers que giran) ----------
+  const elegidos = $('#elegidos');
+  if (elegidos) {
+    const ids = elegidos.dataset.ids.split(',').filter((id) => porId[id]);
+    const flyer = (id) => { const p = porId[id], c = catDe[id];
+      return `<article class="flyer cat-${c.id}"><span class="dest-etiqueta">Más elegido</span><h3>${esc(p.nombre)}</h3><p class="flyer-precio">${T.plata(T.precioFinal(p, MODO))}</p>${foto(p)}<div class="flyer-acciones"><button type="button" class="btn dest-btn" data-ver="${id}">Ver</button><button type="button" class="btn flyer-agregar" data-agregar="${id}">${ICONO_CARRITO}Agregar</button></div></article>`; };
+    const fila = ids.map(flyer).join('');
+    elegidos.innerHTML = `<div class="elegidos-pista">${fila}${fila.replace(/<article class="flyer/g, '<article aria-hidden="true" class="flyer')}</div>`;
+  }
 
   document.querySelectorAll('img[data-foto]').forEach((img) => { const p = porId[img.dataset.foto]; if (p) { img.dataset.id = p.id; img.src = p.imgGrande || p.img; img.onerror = () => fotoFalla(img); } });
   document.querySelectorAll('[data-precio]').forEach((el) => { const p = porId[el.dataset.precio]; if (p) el.textContent = (el.hasAttribute('data-desde') ? 'Desde ' : '') + T.plata(T.precioFinal(p, MODO)); });
@@ -111,20 +138,6 @@
     $('#chips').scrollBy({ left: Number(b.dataset.scrollCats) * 260, behavior: 'smooth' });
   }));
 
-  // ---------- menú lateral ----------
-  const menu = $('#menu');
-  $('#menu-cats').innerHTML = C.categorias.map((c, i) => {
-    const p = c.productos.find((x) => x.img) || c.productos[0];
-    return `<li style="animation-delay:${i * 35}ms"><button type="button" data-menu-cat="${c.id}">${foto(p)}<strong>${esc(c.nombre)}</strong><small>${c.productos.length}</small></button></li>`;
-  }).join('');
-  const abrirMenu = () => { menu.querySelectorAll('.tocado').forEach((b) => b.classList.remove('tocado')); menu.classList.add('abierto'); $('#velo').classList.add('abierto'); $('#abrir-menu').setAttribute('aria-expanded', 'true'); };
-  function irACategoria(id) {
-    catActiva = id;
-    document.querySelectorAll('#chips button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.cat === id));
-    pintarCatalogo(); cerrarTodo();
-    $('#catalogo').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-  }
-
   // ---------- modal ----------
   let enModal = null;
   function abrirModal(id) {
@@ -137,7 +150,7 @@
     $('#modal .cerrar').focus();
   }
   function cerrarTodo() {
-    $('#modal').classList.remove('abierto'); $('#panel').classList.remove('abierto'); menu.classList.remove('abierto'); $('#abrir-menu').setAttribute('aria-expanded', 'false'); $('#velo').classList.remove('abierto'); enModal = null;
+    $('#modal').classList.remove('abierto'); $('#panel').classList.remove('abierto'); $('#velo').classList.remove('abierto'); enModal = null;
   }
   const abrirCarrito = () => { $('#panel').classList.add('abierto'); $('#velo').classList.add('abierto'); };
 
@@ -146,19 +159,18 @@
 
   // ---------- eventos ----------
   document.addEventListener('click', (e) => {
-    const el = e.target.closest('[data-agregar],[data-ver],[data-mas],[data-menos],[data-cat],[data-menu-cat],[data-cerrar],#velo,#abrir-carrito,#abrir-menu');
+    const el = e.target.closest('[data-agregar],[data-ver],[data-mas],[data-menos],[data-cat],[data-cerrar],#velo,#abrir-carrito');
     if (!el) return;
     if (el.dataset.agregar) { agregar(el.dataset.agregar); if (el.hasAttribute('data-cerrar-modal')) cerrarTodo(); }
-    else if (el.dataset.menuCat) { el.classList.add('tocado'); setTimeout(() => irACategoria(el.dataset.menuCat), 180); }
-    else if (el.id === 'abrir-menu') abrirMenu();
     else if (el.dataset.ver) abrirModal(el.dataset.ver);
     else if (el.dataset.mas) cambiar(el.dataset.mas, 1);
     else if (el.dataset.menos) cambiar(el.dataset.menos, -1);
-    else if (el.dataset.cat) {
-      catActiva = el.dataset.cat;
-      document.querySelectorAll('#chips button').forEach((b) => b.setAttribute('aria-pressed', b === el));
-      pintarCatalogo();
-      if (window.scrollY > $('#catalogo').offsetTop - 130) window.scrollTo({ top: $('#catalogo').offsetTop - 130 });
+    else if (el.dataset.cat !== undefined) {
+      catActiva = el.dataset.cat || null;
+      texto = ''; $('#buscar').value = '';
+      marcarChips(); pintarCatalogo();
+      const top = $('#catalogo').getBoundingClientRect().top + window.scrollY - 130;
+      if (window.scrollY > top || el.classList.contains('cat-tarjeta')) window.scrollTo({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     } else if (el.id === 'abrir-carrito') abrirCarrito();
     else cerrarTodo();
   });

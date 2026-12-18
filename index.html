@@ -13,7 +13,6 @@
 <body>
 <div id="intro" class="intro"><canvas></canvas><div class="intro-marca"><img data-logo alt=""><span>Margo Mates</span></div><button class="saltar" type="button">Saltar</button></div>
 <header class="barra"><div class="contenedor">
-  <button class="btn-menu" id="abrir-menu" type="button" aria-label="Ver categorías" aria-expanded="false"><span></span><span></span><span></span></button>
   <a class="marca" href="index.html"><img data-logo alt="Logo de Margo Mates"><span>Margo Mates</span></a>
   <label class="buscar"><span hidden>Buscar productos</span><input id="buscar" type="search" placeholder="Buscar mates, termos, yerbas…"></label>
   <button class="btn-carrito" id="abrir-carrito" type="button">Carrito <b id="contador"></b></button>
@@ -26,14 +25,12 @@
     <p>Calabaza forrada en cuero, algarrobo, alpaca cincelada y más de 100 yerbas. Elegís, nos mandás el pedido por WhatsApp y lo retirás o te lo enviamos.</p>
     <div class="acciones"><a class="btn btn-primario" href="#catalogo">Ver catálogo</a><a class="btn btn-secundario" href="#visitanos">Cómo llegar</a></div>
    </div>
-   <div class="destacados" id="destacados" aria-roledescription="carrusel" aria-label="Más vendidos y promos">
+   <div class="destacados" id="destacados" aria-roledescription="carrusel" aria-label="Promociones">
     <div class="dest-pista" id="dest-pista">
       <article class="dest" aria-roledescription="diapositiva"><span class="dest-etiqueta promo">Promo</span><h2>Combos de Navidad</h2><p class="dest-precio" data-precio="CxivBr1sjMAWd5oA5cZv" data-desde></p><img data-foto="CxivBr1sjMAWd5oA5cZv" alt="Combos de Navidad"><button class="btn dest-btn" type="button" data-ver="CxivBr1sjMAWd5oA5cZv">Ver combos</button></article>
-      <article class="dest" aria-roledescription="diapositiva"><span class="dest-etiqueta">Más vendido</span><h2>Camionero de cuero crudo</h2><p class="dest-precio" data-precio="BmHGE7FYaw92wYm4btJ6"></p><img data-foto="BmHGE7FYaw92wYm4btJ6" alt="Camionero de cuero crudo"><button class="btn dest-btn" type="button" data-ver="BmHGE7FYaw92wYm4btJ6">Ver producto</button></article>
-      <article class="dest" aria-roledescription="diapositiva"><span class="dest-etiqueta">Más vendido</span><h2>Termolar original 1 L</h2><p class="dest-precio" data-precio="s0jIXocfyXaaK4OyL7qP"></p><img data-foto="s0jIXocfyXaaK4OyL7qP" alt="Termolar original 1 L"><button class="btn dest-btn" type="button" data-ver="s0jIXocfyXaaK4OyL7qP">Ver producto</button></article>
       <article class="dest" aria-roledescription="diapositiva"><span class="dest-etiqueta promo">Promo</span><h2>Grabalo con tu nombre</h2><p class="dest-precio" data-precio="gIE58tVhOogASicV16r2" data-desde></p><img data-foto="gIE58tVhOogASicV16r2" alt="Grabalo con tu nombre"><button class="btn dest-btn" type="button" data-ver="gIE58tVhOogASicV16r2">Quiero grabar</button></article>
       <article class="dest" aria-roledescription="diapositiva"><span class="dest-etiqueta promo">Promo</span><h2>Yerberas de ecocuero 2 x $10.000</h2><img data-foto="cSJErhviH9Uz4uWCqbDZ" alt="Yerberas de ecocuero 2 x $10.000"><button class="btn dest-btn" type="button" data-ver="cSJErhviH9Uz4uWCqbDZ">Ver yerberas</button></article>
-      <article class="dest" aria-roledescription="diapositiva"><span class="dest-etiqueta">Más vendido</span><h2>Bolso matero</h2><p class="dest-precio" data-precio="7fkB8sfZKZCNhe3kPSxI"></p><img data-foto="7fkB8sfZKZCNhe3kPSxI" alt="Bolso matero"><button class="btn dest-btn" type="button" data-ver="7fkB8sfZKZCNhe3kPSxI">Ver producto</button></article>
+      <article class="dest" aria-roledescription="diapositiva"><span class="dest-etiqueta promo">Promo</span><h2>Combo premium: torpedo + bombillón</h2><p class="dest-precio" data-precio="Bk4C75DHHdvHb3xDBK6X"></p><img data-foto="Bk4C75DHHdvHb3xDBK6X" alt="Combo torpedo de cuero crudo con bombillón"><button class="btn dest-btn" type="button" data-ver="Bk4C75DHHdvHb3xDBK6X">Ver combo</button></article>
     </div>
     <button class="dest-flecha ant" type="button" aria-label="Anterior">‹</button>
     <button class="dest-flecha sig" type="button" aria-label="Siguiente">›</button>
@@ -41,6 +38,11 @@
    </div>
   </div>
   <div class="desfile" id="desfile" aria-hidden="true"></div>
+</section>
+
+<section class="elegidos" aria-labelledby="titulo-elegidos">
+  <div class="contenedor"><h2 id="titulo-elegidos">Los más elegidos</h2><p class="nota-ejemplo">Selección de ejemplo: Margo elige los suyos.</p></div>
+  <div class="elegidos-ventana" id="elegidos" data-ids="BmHGE7FYaw92wYm4btJ6,s0jIXocfyXaaK4OyL7qP,k3cPEsrHSsTt4Fsq9btF,u9KOVGI1BEfKTfUHblSf,7fkB8sfZKZCNhe3kPSxI,PP8ZhoANcQMKZaVnA81B,V6ZiPxYKfE0YvuJ6003k,PBCMT97RecA8oearKpvF"></div>
 </section>
 
 <div class="barra-cats" id="barra-cats"><div class="contenedor barra-cats-in">
@@ -87,10 +89,6 @@
   </div>
 </section>
 <div class="velo" id="velo"></div>
-<nav class="menu-lateral" id="menu" aria-label="Categorías del catálogo">
-  <header><h3>Catálogo</h3><button class="cerrar" type="button" data-cerrar aria-label="Cerrar menú">×</button></header>
-  <ul id="menu-cats"></ul>
-</nav>
 <aside class="panel" id="panel" aria-label="Carrito">
   <header><h3>Tu pedido</h3><button class="cerrar" type="button" data-cerrar aria-label="Cerrar carrito">×</button></header>
   <div class="cuerpo">

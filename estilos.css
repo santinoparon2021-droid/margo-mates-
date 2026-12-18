@@ -45,15 +45,6 @@ a{color:inherit}
 .catalogo{padding:32px 0 56px}
 .catalogo h2,.seccion h2{font-family:var(--f-display);font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1.05;margin-bottom:14px;color:var(--monte)}
 .cat-titulo{font-family:var(--f-display);font-size:1.4rem;margin:30px 0 12px;color:var(--cuero)}
-.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
-.prod{background:var(--blanco);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;border:1px solid #dfe4d6}
-.prod button.ver{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;flex:1}
-.prod img{aspect-ratio:1;object-fit:cover;width:100%;background:#eef0e8}
-.prod .info{padding:12px 14px 4px;flex:1}
-.prod h4{font-size:.95rem;font-weight:600;line-height:1.3}
-.precio{font-family:var(--f-display);font-weight:700;font-size:1.25rem;color:var(--monte);margin-top:6px}
-.precio s{font-family:var(--f-texto);font-size:.82rem;color:#7b8277;font-weight:400;margin-left:6px}
-.prod .agregar{margin:10px 14px 14px;border:0;border-radius:10px;padding:10px;background:var(--yerba);color:#fff;font-weight:700;cursor:pointer}
 .vacio{padding:40px 0;text-align:center;color:#5b6657}
 
 /* secciones */
@@ -143,29 +134,11 @@ footer .contenedor{display:flex;flex-wrap:wrap;justify-content:space-between;gap
 .frase-pista{display:flex;width:max-content;animation:desliza 38s linear infinite}
 .frase span{font-family:"Caveat Brush",var(--f-display);font-size:clamp(5rem,13vw,11rem);line-height:1;color:rgba(227,211,184,.16);white-space:pre;padding-right:.3em}
 
-/* ---------- v2: menú lateral ---------- */
-.btn-menu{flex:none;width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.12);display:grid;place-content:center;gap:4px;cursor:pointer}
-.btn-menu span{width:5px;height:5px;border-radius:50%;background:#fff;display:block}
-.btn-menu:hover span{background:var(--crudo)}
-.menu-lateral{position:fixed;top:0;left:0;height:100%;width:min(340px,88%);background:var(--papel);z-index:50;transform:translateX(-100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}
-.menu-lateral.abierto{transform:none}
-.menu-lateral header{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;background:var(--monte);color:#fff}
-.menu-lateral h3{font-family:var(--f-display);font-size:1.3rem}
-.menu-lateral ul{list-style:none;padding:12px;overflow-y:auto;display:grid;gap:8px}
-.menu-lateral li button{width:100%;display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:12px;padding:8px 12px 8px 8px;border:0;border-radius:12px;background:#fff;cursor:pointer;text-align:left;transition:transform .2s,background .2s}
-.menu-lateral li img{width:56px;height:56px;border-radius:10px;object-fit:cover;background:var(--crudo);transition:transform .3s}
-.menu-lateral li strong{font-family:var(--f-display);font-size:1.1rem;color:var(--monte)}
-.menu-lateral li small{color:#6b7266;font-weight:600}
-.menu-lateral li button:hover,.menu-lateral li button:focus-visible,.menu-lateral li button.tocado{transform:translateX(8px);background:var(--crudo)}
-.menu-lateral li button:hover img,.menu-lateral li button.tocado img{transform:rotate(-8deg) scale(1.08)}
-.menu-lateral.abierto li{animation:entra .35s both}
-@keyframes entra{from{opacity:0;transform:translateX(-24px)}}
-
 @media (max-width:760px){
   .hero-grid{grid-template-columns:1fr}
   .frase{top:auto;bottom:330px}
 }
-@media (prefers-reduced-motion:reduce){.frase-pista{animation:none}.menu-lateral.abierto li{animation:none}}
+@media (prefers-reduced-motion:reduce){.frase-pista{animation:none}}
 
 /* ---------- v4: slider de más vendidos y promos ---------- */
 .destacados{position:relative;height:470px;border-radius:18px;overflow:hidden;background:#efe6d6;color:var(--monte);touch-action:pan-y}
@@ -206,3 +179,63 @@ footer .contenedor{display:flex;flex-wrap:wrap;justify-content:space-between;gap
   .chips button{padding:15px 12px 13px;font-size:.8rem}
 }
 @media (prefers-reduced-motion:reduce){.dest-pista{transition:none}}
+
+/* ---------- v5: colores por categoría ---------- */
+.cat-mates{--cat:#388e3c}.cat-termos{--cat:#7a2333}.cat-materas{--cat:#8a5a34}.cat-bombillas{--cat:#4f5b66}
+.cat-yerbas{--cat:#5d7a2a}.cat-combos-navidad{--cat:#b3261e}.cat-yerberas{--cat:#a0673a}.cat-personalizados{--cat:#1f5f8b}
+.cat-productos-a-base-de-yerba-mate{--cat:#2e7d5b}.cat-peluche-matecito{--cat:#9a6b4f}
+
+/* ---------- v5: tarjetas de producto ---------- */
+.grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:18px}
+.prod{--cat:var(--monte);background:#fff;border-radius:16px;overflow:hidden;display:flex;flex-direction:column;border:1px solid #e3e6dc;transition:transform .2s,box-shadow .2s}
+.prod:hover{transform:translateY(-4px);box-shadow:0 14px 28px -14px rgba(31,61,34,.35)}
+.prod button.ver{border:0;background:none;padding:0;text-align:left;cursor:pointer;display:flex;flex-direction:column;flex:1}
+.foto-prod{position:relative;overflow:hidden;background:#f1efe8}
+.foto-prod img{aspect-ratio:1;object-fit:cover;width:100%;transition:transform .35s}
+.prod:hover .foto-prod img{transform:scale(1.06)}
+.tag{position:absolute;left:10px;top:10px;background:var(--cat);color:#fff;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px}
+.prod .info{padding:14px 16px 4px;flex:1;border-top:4px solid var(--cat)}
+.prod h4{font-family:var(--f-display);font-size:1.12rem;font-weight:700;line-height:1.15;color:var(--tinta)}
+.prod .precio{font-family:var(--f-display);font-weight:800;font-size:1.65rem;color:var(--cat);margin-top:8px;line-height:1}
+.precio s{font-family:var(--f-texto);font-size:.85rem;color:#7b8277;font-weight:400;margin-left:6px}
+.prod .agregar,.flyer-agregar{display:flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;font-weight:700}
+.prod .agregar{margin:12px 16px 16px;border-radius:12px;padding:12px;background:var(--cat);color:#fff;font-size:.98rem}
+.prod .agregar:hover{filter:brightness(1.1)}
+
+/* ---------- v5: elegir categoría ---------- */
+.elegir h3{font-family:var(--f-display);font-size:clamp(1.6rem,3vw,2.2rem);color:var(--monte);margin:26px 0 16px}
+.cats-grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.cat-tarjeta{--cat:var(--monte);position:relative;border:0;padding:0;border-radius:16px;overflow:hidden;cursor:pointer;aspect-ratio:4/3;background:#f1efe8;text-align:left}
+.cat-tarjeta img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.cat-tarjeta:hover img{transform:scale(1.07)}
+.cat-tarjeta span{position:absolute;left:0;right:0;bottom:0;padding:26px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border-bottom:5px solid var(--cat)}
+.cat-tarjeta strong{font-family:var(--f-display);font-size:1.25rem;line-height:1.05}
+.cat-tarjeta small{font-weight:600;opacity:.85;white-space:nowrap}
+.volver-cats{margin-top:20px;border:2px solid var(--monte);background:transparent;color:var(--monte);border-radius:99px;padding:8px 16px;font-weight:700;cursor:pointer}
+
+/* ---------- v5: los más elegidos ---------- */
+.elegidos{padding:46px 0 30px;overflow:hidden}
+.elegidos h2{font-family:var(--f-display);font-size:clamp(1.9rem,3.6vw,2.7rem);color:var(--monte);line-height:1}
+.elegidos .nota-ejemplo{margin:6px 0 18px}
+.elegidos-ventana{overflow:hidden}
+.elegidos-pista{display:flex;gap:18px;width:max-content;padding:6px 0 10px;animation:desliza 46s linear infinite}
+.elegidos-ventana:hover .elegidos-pista,.elegidos-ventana:focus-within .elegidos-pista{animation-play-state:paused}
+.flyer{--cat:var(--monte);flex:none;width:270px;height:400px;background:#efe6d6;border-radius:18px;padding:18px 16px 16px;display:flex;flex-direction:column;align-items:center;text-align:center;border-top:6px solid var(--cat)}
+.flyer h3{font-family:var(--f-display);font-weight:800;font-size:1.35rem;line-height:1.05;color:var(--monte);margin-top:8px;max-width:14ch}
+.flyer-precio{font-family:var(--f-display);font-weight:800;font-size:1.8rem;color:var(--cat);margin-top:4px}
+.flyer img{flex:1;min-height:0;width:100%;object-fit:contain;mix-blend-mode:multiply;margin:8px 0}
+.flyer .dest-etiqueta{background:var(--cat)}
+.flyer-acciones{display:flex;gap:8px}
+.flyer-acciones .btn{padding:10px 16px}
+.flyer-agregar{background:var(--cat);color:#fff;border-radius:99px;padding:10px 16px}
+
+@media (max-width:760px){
+  .grilla{grid-template-columns:repeat(2,1fr);gap:10px}
+  .prod h4{font-size:.95rem}
+  .prod .precio{font-size:1.3rem}
+  .prod .agregar{margin:10px;padding:10px;font-size:.88rem}
+  .cats-grilla{grid-template-columns:repeat(2,1fr);gap:10px}
+  .cat-tarjeta strong{font-size:1.02rem}
+  .flyer{width:230px;height:360px}
+}
+@media (prefers-reduced-motion:reduce){.elegidos-pista{animation:none;overflow-x:auto}}
