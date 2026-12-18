@@ -26,23 +26,30 @@
     <p>Calabaza forrada en cuero, algarrobo, alpaca cincelada y más de 100 yerbas. Elegís, nos mandás el pedido por WhatsApp y lo retirás o te lo enviamos.</p>
     <div class="acciones"><a class="btn btn-primario" href="#catalogo">Ver catálogo</a><a class="btn btn-secundario" href="#visitanos">Cómo llegar</a></div>
    </div>
-   <div class="mate-hero" id="mate-hero"></div>
+   <div class="destacados" id="destacados" aria-roledescription="carrusel" aria-label="Más vendidos y promos">
+    <div class="dest-pista" id="dest-pista">
+      <article class="dest" aria-roledescription="diapositiva"><span class="dest-etiqueta promo">Promo</span><h2>Combos de Navidad</h2><p class="dest-precio" data-precio="CxivBr1sjMAWd5oA5cZv" data-desde></p><img data-foto="CxivBr1sjMAWd5oA5cZv" alt="Combos de Navidad"><button class="btn dest-btn" type="button" data-ver="CxivBr1sjMAWd5oA5cZv">Ver combos</button></article>
+      <article class="dest" aria-roledescription="diapositiva"><span class="dest-etiqueta">Más vendido</span><h2>Camionero de cuero crudo</h2><p class="dest-precio" data-precio="BmHGE7FYaw92wYm4btJ6"></p><img data-foto="BmHGE7FYaw92wYm4btJ6" alt="Camionero de cuero crudo"><button class="btn dest-btn" type="button" data-ver="BmHGE7FYaw92wYm4btJ6">Ver producto</button></article>
+      <article class="dest" aria-roledescription="diapositiva"><span class="dest-etiqueta">Más vendido</span><h2>Termolar original 1 L</h2><p class="dest-precio" data-precio="s0jIXocfyXaaK4OyL7qP"></p><img data-foto="s0jIXocfyXaaK4OyL7qP" alt="Termolar original 1 L"><button class="btn dest-btn" type="button" data-ver="s0jIXocfyXaaK4OyL7qP">Ver producto</button></article>
+      <article class="dest" aria-roledescription="diapositiva"><span class="dest-etiqueta promo">Promo</span><h2>Grabalo con tu nombre</h2><p class="dest-precio" data-precio="gIE58tVhOogASicV16r2" data-desde></p><img data-foto="gIE58tVhOogASicV16r2" alt="Grabalo con tu nombre"><button class="btn dest-btn" type="button" data-ver="gIE58tVhOogASicV16r2">Quiero grabar</button></article>
+      <article class="dest" aria-roledescription="diapositiva"><span class="dest-etiqueta promo">Promo</span><h2>Yerberas de ecocuero 2 x $10.000</h2><img data-foto="cSJErhviH9Uz4uWCqbDZ" alt="Yerberas de ecocuero 2 x $10.000"><button class="btn dest-btn" type="button" data-ver="cSJErhviH9Uz4uWCqbDZ">Ver yerberas</button></article>
+      <article class="dest" aria-roledescription="diapositiva"><span class="dest-etiqueta">Más vendido</span><h2>Bolso matero</h2><p class="dest-precio" data-precio="7fkB8sfZKZCNhe3kPSxI"></p><img data-foto="7fkB8sfZKZCNhe3kPSxI" alt="Bolso matero"><button class="btn dest-btn" type="button" data-ver="7fkB8sfZKZCNhe3kPSxI">Ver producto</button></article>
+    </div>
+    <button class="dest-flecha ant" type="button" aria-label="Anterior">‹</button>
+    <button class="dest-flecha sig" type="button" aria-label="Siguiente">›</button>
+    <div class="dest-puntos" id="dest-puntos"></div>
+   </div>
   </div>
-  <div class="vitrina" id="vitrina" aria-label="Algunos de nuestros mates"></div>
+  <div class="desfile" id="desfile" aria-hidden="true"></div>
 </section>
 
-<section class="promos contenedor" aria-label="Promociones">
-  <div class="carrusel-promos" id="carrusel">
-    <article class="promo"><div><h3>Combos de Navidad</h3><p>Camionero de calabaza + bombilla pico de loro + caja navideña personalizada, a $55.000.</p><button class="btn btn-primario" type="button" data-ver="CxivBr1sjMAWd5oA5cZv">Ver combo</button></div><img data-foto="CxivBr1sjMAWd5oA5cZv" alt="Combo navideño de mate"></article>
-    <article class="promo"><div><h3>Grabalo con tu nombre</h3><p>Grabado láser en termos, virolas y vasos térmicos desde $7.000.</p><button class="btn btn-primario" type="button" data-ver="gIE58tVhOogASicV16r2">Quiero grabar</button></div><img data-foto="gIE58tVhOogASicV16r2" alt="Termo con grabado láser"></article>
-    <article class="promo"><div><h3>Yerberas de ecocuero: 2 por $10.000</h3><p>Para 500 g, en dos tonos de marrón.</p><button class="btn btn-primario" type="button" data-ver="cSJErhviH9Uz4uWCqbDZ">Ver yerberas</button></div><img data-foto="cSJErhviH9Uz4uWCqbDZ" alt="Yerbera de ecocuero"></article>
-    <article class="promo"><div><h3>Termolar original, 20 h caliente</h3><p>1 litro, acero inoxidable y pico cebador, en seis colores.</p><button class="btn btn-primario" type="button" data-ver="s0jIXocfyXaaK4OyL7qP">Ver termos</button></div><img data-foto="s0jIXocfyXaaK4OyL7qP" alt="Termo Termolar negro"></article>
-  </div>
-  <div class="puntos" id="puntos"></div>
-</section>
-<section class="catalogo contenedor" id="catalogo">
-  <h2>Catálogo</h2>
+<div class="barra-cats" id="barra-cats"><div class="contenedor barra-cats-in">
+  <button class="cats-flecha" type="button" data-scroll-cats="-1" aria-label="Ver categorías anteriores">‹</button>
   <nav class="chips" id="chips" aria-label="Categorías"></nav>
+  <button class="cats-flecha" type="button" data-scroll-cats="1" aria-label="Ver más categorías">›</button>
+</div></div>
+<section class="catalogo contenedor" id="catalogo">
+  
   <div id="productos"></div>
 </section>
 <section class="seccion oscura" id="nosotros">
@@ -114,8 +121,8 @@
 document.querySelectorAll("img[data-logo]").forEach(function (i) { i.src = window.CATALOGO.logo; });
 var fl = document.getElementById("foto-local"); if (fl) fl.style.backgroundImage = "url(" + window.CATALOGO.banner + ")";</script>
 <script src="app.js"></script>
-<script>function sacarIntro(){var i=document.getElementById("intro");if(i){i.remove();}document.documentElement.classList.remove("con-intro");}setTimeout(sacarIntro,6500);</script>
+<script>function sacarIntro(){var i=document.getElementById("intro");if(i){i.remove();}document.documentElement.classList.remove("con-intro");}setTimeout(sacarIntro,9000);</script>
 <script type="module" src="intro.js" onerror="sacarIntro()"></script>
-<script type="module" src="mate-hero.js"></script>
+<script type="module" src="desfile.js"></script>
 </body>
 </html>

@@ -75,26 +75,41 @@
   $('#chips').innerHTML = [{ id: 'todo', nombre: 'Todo' }, ...C.categorias].map((c) =>
     `<button type="button" data-cat="${c.id}" aria-pressed="${c.id === 'todo'}">${esc(c.nombre)}</button>`).join('');
 
-  // ---------- vitrina (hero) ----------
-  const vitrina = $('#vitrina');
-  if (vitrina) {
-    const mates = (C.categorias.find((c) => c.id === 'mates') || C.categorias[0]).productos.filter((p) => p.precio >= 30000).slice(0, 12);
-    const figs = mates.map((p) => `<figure data-ver="${p.id}">${foto(p)}<figcaption>${esc(p.nombre)}</figcaption></figure>`).join('');
-    vitrina.innerHTML = figs + figs.replace(/<figure/g, '<figure aria-hidden="true"');
-  }
+  document.querySelectorAll('img[data-foto]').forEach((img) => { const p = porId[img.dataset.foto]; if (p) { img.dataset.id = p.id; img.src = p.imgGrande || p.img; img.onerror = () => fotoFalla(img); } });
+  document.querySelectorAll('[data-precio]').forEach((el) => { const p = porId[el.dataset.precio]; if (p) el.textContent = (el.hasAttribute('data-desde') ? 'Desde ' : '') + T.plata(T.precioFinal(p, MODO)); });
 
-  document.querySelectorAll('img[data-foto]').forEach((img) => { const p = porId[img.dataset.foto]; if (p) { img.dataset.id = p.id; img.src = p.img || p.imgGrande; img.onerror = () => fotoFalla(img); } });
-
-  // ---------- promos ----------
-  const carr = $('#carrusel');
-  if (carr) {
-    const slides = [...carr.children], puntos = $('#puntos');
-    puntos.innerHTML = slides.map((_, i) => `<button type="button" aria-label="Promo ${i + 1}" aria-current="${i === 0}"></button>`).join('');
-    let actual = 0;
-    const ir = (i) => { actual = (i + slides.length) % slides.length; carr.scrollTo({ left: carr.clientWidth * actual }); [...puntos.children].forEach((b, j) => b.setAttribute('aria-current', j === actual)); };
+  // ---------- slider de más vendidos y promos ----------
+  const dest = $('#destacados');
+  if (dest) {
+    const pista = $('#dest-pista'), slides = [...pista.children], puntos = $('#dest-puntos');
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    puntos.innerHTML = slides.map((_, i) => `<button type="button" aria-label="Ver ${i + 1} de ${slides.length}"></button>`).join('');
+    let actual = 0, pausa = false;
+    const ir = (i) => {
+      actual = (i + slides.length) % slides.length;
+      pista.style.transform = `translateX(${-actual * 100}%)`;
+      slides.forEach((s, j) => s.setAttribute('aria-hidden', j !== actual));
+      [...puntos.children].forEach((b, j) => b.setAttribute('aria-current', j === actual));
+    };
+    dest.querySelector('.ant').addEventListener('click', () => ir(actual - 1));
+    dest.querySelector('.sig').addEventListener('click', () => ir(actual + 1));
     puntos.addEventListener('click', (e) => { const i = [...puntos.children].indexOf(e.target); if (i >= 0) ir(i); });
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => ir(actual + 1), 5000);
+    dest.addEventListener('mouseenter', () => { pausa = true; });
+    dest.addEventListener('mouseleave', () => { pausa = false; });
+    dest.addEventListener('focusin', () => { pausa = true; });
+    dest.addEventListener('focusout', () => { pausa = false; });
+    // deslizar con el dedo
+    let x0 = null;
+    dest.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
+    dest.addEventListener('pointerup', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) ir(actual + (e.clientX < x0 ? 1 : -1)); x0 = null; });
+    ir(0);
+    if (!quieto) setInterval(() => { if (!pausa && !document.hidden) ir(actual + 1); }, 4500);
   }
+
+  // flechas de la barra de categorías
+  document.querySelectorAll('[data-scroll-cats]').forEach((b) => b.addEventListener('click', () => {
+    $('#chips').scrollBy({ left: Number(b.dataset.scrollCats) * 260, behavior: 'smooth' });
+  }));
 
   // ---------- menú lateral ----------
   const menu = $('#menu');
@@ -143,6 +158,7 @@
       catActiva = el.dataset.cat;
       document.querySelectorAll('#chips button').forEach((b) => b.setAttribute('aria-pressed', b === el));
       pintarCatalogo();
+      if (window.scrollY > $('#catalogo').offsetTop - 130) window.scrollTo({ top: $('#catalogo').offsetTop - 130 });
     } else if (el.id === 'abrir-carrito') abrirCarrito();
     else cerrarTodo();
   });
