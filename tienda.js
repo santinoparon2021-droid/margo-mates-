@@ -20,9 +20,10 @@
     modo === 'mayorista' ? Math.max(0, CONFIG.minimoMayorista - total) : 0;
 
   function mensajeWhatsApp(items, datos, modo) {
-    const l = [modo === 'mayorista' ? '*PEDIDO MAYORISTA*' : '*NUEVO PEDIDO*', ''];
+    const l = ['*Margo Mates*', 'Muchas gracias por su pedido, a la brevedad le hacemos la devolución y confirmación de pago!', '',
+      modo === 'mayorista' ? '*PEDIDO MAYORISTA*' : '*PEDIDO*'];
     items.forEach((it) => l.push(`${it.cant} x ${it.prod.nombre} — ${plata(precioFinal(it.prod, modo) * it.cant)}`));
-    l.push('', `*Total: ${plata(totalCarrito(items, modo))}*`, '');
+    l.push('', '*TOTAL*', plata(totalCarrito(items, modo)), '', '*DESCRIPCIÓN*');
     if (datos.nombre) l.push('Nombre: ' + datos.nombre);
     if (datos.negocio) l.push('Negocio: ' + datos.negocio);
     if (datos.cuit) l.push('CUIT: ' + datos.cuit);
